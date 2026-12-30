@@ -1,0 +1,21 @@
+$kind: http-request
+name: Bad plan -> 400 with field errors
+description: "Serializer validation: blank name, tier not in choices, price missing."
+url: "{{base}}/api/members/plans/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "",
+      "tier": "platinum"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 400", () => pm.response.to.have.status(400));
+      pm.test("explains tier", () => pm.expect(pm.response.json()).to.have.property("tier"));
+    language: text/javascript
+order: 5000

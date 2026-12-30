@@ -1,0 +1,23 @@
+[project]
+name = "az-winter"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rudra1404-shah", email = "shahrudra1404@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1.4",
+    "django-filter>=26.2",
+    "djangorestframework>=3.18.3",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.11",
+]
+
+[project.scripts]
+az-winter = "az_winter:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"

@@ -1,0 +1,17 @@
+$kind: http-request
+description: PATCH changes only the fields sent; PUT would need all fields.
+url: "{{base}}/api/members/members/{{member_id}}/"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "notes": "Prefers court 2"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("status is 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 6000

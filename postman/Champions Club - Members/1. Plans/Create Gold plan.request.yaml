@@ -1,0 +1,26 @@
+$kind: http-request
+description: Courts free (100%), 10% off shop and bar.
+url: "{{base}}/api/members/plans/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Gold {{run}}",
+      "tier": "gold",
+      "price": "20000.00",
+      "duration_days": 365,
+      "court_discount_pct": "100",
+      "shop_discount_pct": "10",
+      "bar_discount_pct": "10",
+      "max_bookings_per_day": 2
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("gold_id", pm.response.json().id);
+    language: text/javascript
+order: 3000

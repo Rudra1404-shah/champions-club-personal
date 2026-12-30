@@ -1,0 +1,23 @@
+$kind: http-request
+description: ""
+url: "{{base}}/api/members/members/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "member_code": "J{{run}}",
+      "first_name": "Kabir",
+      "last_name": "Rao",
+      "phone": "98{{run}}02",
+      "date_of_birth": "2014-08-20"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("junior_member_id", pm.response.json().id);
+    language: text/javascript
+order: 2000

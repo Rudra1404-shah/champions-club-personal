@@ -1,0 +1,24 @@
+$kind: http-request
+name: Duplicate phone -> 400
+description: Same number as Asha typed differently ("+91 ..." with a space). validate_phone normalises it to +91..., finds the match, and returns 400.
+url: "{{base}}/api/members/members/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "member_code": "X{{run}}",
+      "first_name": "Copy",
+      "last_name": "Cat",
+      "phone": "+91 98{{run}}01",
+      "date_of_birth": "1990-01-01"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 400", () => pm.response.to.have.status(400));
+      pm.test("phone is the problem", () => pm.expect(pm.response.json()).to.have.property("phone"));
+    language: text/javascript
+order: 3000

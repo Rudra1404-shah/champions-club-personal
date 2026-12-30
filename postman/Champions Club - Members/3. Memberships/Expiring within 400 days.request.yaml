@@ -1,0 +1,11 @@
+$kind: http-request
+description: Renewal call list. Try 7 vs 400 to see the difference.
+url: "{{base}}/api/members/memberships/?expiring_within=400"
+method: GET
+queryParams:
+  expiring_within: "400"
+scripts:
+  - type: afterResponse
+    code: pm.test("status is 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000

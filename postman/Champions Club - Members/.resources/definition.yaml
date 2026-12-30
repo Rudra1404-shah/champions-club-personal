@@ -1,0 +1,22 @@
+$kind: collection
+description: Run top to bottom (or Run collection). Set username/password variables first.
+variables:
+  base: http://127.0.0.1:8000
+  username: rudra
+  password: "Nimishah@5170"
+  token: ""
+  run: ""
+  today: ""
+  gold_id: ""
+  junior_id: ""
+  member_id: ""
+  junior_member_id: ""
+  membership_id: ""
+auth:
+  - id: c2f849b2-3392-45a4-b392-803eea0e0a22
+    type: apikey
+    name: apikey auth
+    credentials:
+      key: Authorization
+      value: Token {{token}}
+      in: header

@@ -1,0 +1,25 @@
+$kind: http-request
+description: Phone sent as 10 digits; the response shows it stored as +91... (normalize_phone in MemberSerializer).
+url: "{{base}}/api/members/members/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "member_code": "M{{run}}",
+      "first_name": "Asha",
+      "last_name": "Rao",
+      "phone": "98{{run}}01",
+      "email": "asha@example.com",
+      "date_of_birth": "1995-04-12"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("member_id", pm.response.json().id);
+      pm.test("no plan yet", () => pm.expect(pm.response.json().active_membership).to.be.null);
+    language: text/javascript
+order: 1000

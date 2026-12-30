@@ -1,0 +1,28 @@
+$kind: http-request
+description: Set `username` and `password` in the collection Variables tab first (your superuser). Saves the token for every other request.
+url: "{{base}}/api/auth/token/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{username}}",
+      "password": "{{password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      // fresh suffix each run so names/codes stay unique
+      pm.collectionVariables.set("run", Date.now().toString().slice(-6));
+      pm.collectionVariables.set("today", new Date().toISOString().slice(0, 10));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("status is 200", () => pm.response.to.have.status(200));
+      pm.collectionVariables.set("token", pm.response.json().token);
+    language: text/javascript
+order: 1000

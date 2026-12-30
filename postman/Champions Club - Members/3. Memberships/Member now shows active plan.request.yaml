@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: "{{base}}/api/members/members/{{member_id}}/"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 200", () => pm.response.to.have.status(200));
+      pm.test("Gold active", () => pm.expect(pm.response.json().active_membership.tier).to.eql("gold"));
+    language: text/javascript
+order: 4000

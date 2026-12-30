@@ -1,0 +1,26 @@
+$kind: http-request
+description: Only member, plan, start_date sent. end_date and price_paid come from the plan; an invoice + UPI payment are created.
+url: "{{base}}/api/members/memberships/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "member": "{{member_id}}",
+      "plan": "{{gold_id}}",
+      "start_date": "{{today}}",
+      "payment_method": "upi"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("membership_id", pm.response.json().id);
+      const m = pm.response.json();
+      pm.test("price from plan", () => pm.expect(m.price_paid).to.eql("20000.00"));
+      pm.test("end date filled in", () => pm.expect(m.end_date).to.be.a("string"));
+      pm.test("invoice created", () => pm.expect(m.invoice).to.be.a("number"));
+    language: text/javascript
+order: 1000

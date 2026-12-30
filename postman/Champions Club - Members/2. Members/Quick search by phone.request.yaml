@@ -1,0 +1,13 @@
+$kind: http-request
+description: SearchFilter over member_code, phone, names, email.
+url: "{{base}}/api/members/members/?search=98{{run}}01"
+method: GET
+queryParams:
+  search: 9{{run}}01
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 200", () => pm.response.to.have.status(200));
+      pm.test("finds Asha", () => pm.expect(pm.response.json().results[0].first_name).to.eql("Asha"));
+    language: text/javascript
+order: 4000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: Old active row becomes 'expired'; new row is active. History kept.
+url: "{{base}}/api/members/memberships/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "member": "{{member_id}}",
+      "plan": "{{gold_id}}",
+      "start_date": "{{today}}",
+      "payment_method": "cash"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("status is 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 5000

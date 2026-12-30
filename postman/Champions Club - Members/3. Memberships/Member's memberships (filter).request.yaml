@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{base}}/api/members/memberships/?member={{member_id}}"
+method: GET
+queryParams:
+  member: "{{member_id}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 200", () => pm.response.to.have.status(200));
+      const s = pm.response.json().results.map(r => r.status).sort();
+      pm.test("one active, one expired", () => pm.expect(s).to.eql(["active", "expired"]));
+    language: text/javascript
+order: 6000

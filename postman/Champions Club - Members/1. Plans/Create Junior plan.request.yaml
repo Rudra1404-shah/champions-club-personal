@@ -1,0 +1,26 @@
+$kind: http-request
+description: max_age 17 = under-18 only.
+url: "{{base}}/api/members/plans/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Junior {{run}}",
+      "tier": "junior",
+      "price": "5000.00",
+      "duration_days": 365,
+      "max_age": 17,
+      "court_discount_pct": "50",
+      "shop_discount_pct": "5",
+      "bar_discount_pct": "0"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("junior_id", pm.response.json().id);
+    language: text/javascript
+order: 4000

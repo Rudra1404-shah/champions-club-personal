@@ -1,0 +1,19 @@
+$kind: http-request
+description: "No payment_method: invoice is created as 'issued' (owed), not 'paid'."
+url: "{{base}}/api/members/memberships/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "member": "{{junior_member_id}}",
+      "plan": "{{junior_id}}",
+      "start_date": "{{today}}"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("status is 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 3000
